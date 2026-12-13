@@ -121,8 +121,6 @@ body.hide-tailo .tailo-hide{display:none}
 .face.back{background:var(--card);border:1.5px solid var(--amber);transform:rotateY(180deg);box-shadow:var(--shadow)}
 .face.back .m{font-weight:900;font-size:.98rem}
 .face.back .ex{font-size:.86rem;color:var(--muted)}
-.face.back .audio-note{font-size:.75rem;color:var(--teal-d);font-weight:700;margin-top:4px}
-.face.back .audio-note.wait{color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:1px 9px}
 /* matching */
 .match-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .match-col h3{margin:0 0 8px;font-size:.9rem;color:var(--muted);text-align:center}
@@ -299,7 +297,7 @@ body.hide-tailo .tailo-hide{display:none}
       <p class="lead">學習目標（讀完這一課，逐家攏做得到）</p>
       <div class="goals">
         <div class="goal"><div class="n">一</div><h3>朗讀課文</h3><p>用金門腔流利朗讀 6 句課文，會曉看臺羅拼音，也會曉遮起來挑戰家己。</p></div>
-        <div class="goal"><div class="n">二</div><h3>認識 10 个語詞</h3><p>結緣、奉獻、青春、祈禱、希望、身影、反亂、戰亂、艱苦、病疼，講得出意思。</p></div>
+        <div class="goal"><div class="n">二</div><h3>認識 8 个語詞</h3><p>結緣、奉獻、青春、祈禱、希望、身影、戰亂、病疼，講得出意思。</p></div>
         <div class="goal"><div class="n">三</div><h3>分清 ts 佮 tsh</h3><p>用薄紙實驗感受送氣佮無送氣，唸出戰亂（tsiàn-luān）佮青春（tshing-tshun）的差別。</p></div>
         <div class="goal"><div class="n">四</div><h3>講感恩的話</h3><p>用「阮的心內，永遠留存……」造句，對身邊默默付出的人講多謝。</p></div>
       </div>
@@ -320,11 +318,11 @@ body.hide-tailo .tailo-hide{display:none}
         <ul>
           <li><b>視覺</b>：加入繪本風封面插畫（古厝、洋樓、教堂、風獅爺、戴勝）、學習目標與生平時間軸，補上文化脈絡。</li>
           <li><b>手機版面</b>：頁首改薄、底部頁籤切換模組，長拼音自動換行不再裁切，提示訊息固定出現在畫面內。</li>
-          <li><b>語詞統一</b>：全站統一為 10 个核心語詞，補入課文裡的反亂、戰亂、艱苦、病疼；自我檢核不再出現沒教過的詞。</li>
+          <li><b>語詞統一</b>：全站統一為 8 个核心語詞，補入課文裡的戰亂、病疼；自我檢核不再出現沒教過的詞。</li>
           <li><b>評量效度</b>：選項改成同類詞彙的合理干擾，提示只指方向不直接給答案，選項順序隨機。</li>
           <li><b>RPG 計分</b>：滿分 100 分——7 位鄉親主線 70 分（每位 10 分），4 隻動物支線 30 分（兩隻 5 分、兩隻 10 分）；開場有簡易說明；見證學子群只負責劇情結尾，成績查詢與獎狀列印統一在榮譽站，未滿分會在榮譽站先詢問要不要去找動物。</li>
           <li><b>RPG 導引</b>：NPC 定點站立加名牌、目標方向箭頭與小地圖、手機虛擬搖桿、靠近自動出現對話按鈕、HUD 正確顯示「角色 1/7」、已完成對話不再反覆觸發，並有明顯的「回電子書」按鈕。</li>
-          <li><b>語音</b>：朗讀已換上原版的老師真人錄音（金門腔），共 34 段：課文 6 句、語詞、句型例句、腔口比較、ts/tsh 拼音字卡、聽力、對話佮閱讀角。學生家己造的句子改由學生線上錄音、存到造句牆；全站無合成語音，「反亂、艱苦」單詞佮語詞例句暫無錄音，標示「錄音待補」，只顯示文字佮臺羅。</li>
+          <li><b>語音</b>：朗讀已換上原版的老師真人錄音（金門腔），共 34 段：課文 6 句、語詞、句型例句、腔口比較、ts/tsh 拼音字卡、聽力、對話佮閱讀角。學生家己造的句子改由學生線上錄音、存到造句牆；只有語詞例句暫用合成語音備援。</li>
         </ul>
       </details>
     </section>
@@ -353,15 +351,15 @@ body.hide-tailo .tailo-hide{display:none}
 <div class="view" id="view-vocab"><div class="wrap">
   <section class="blk">
     <h2 class="sec">語詞園地</h2>
-    <p class="lead">本課 10 个核心語詞。點卡片翻面看意思佮例句，閣點一下聽發音。語詞朗讀攏是老師真人錄音；「反亂、艱苦」佮語詞例句暫無錄音（標示「錄音待補」），先看臺羅家己唸看覓。</p>
+    <p class="lead">本課 8 个核心語詞。點卡片翻面看意思佮例句，閣點一下聽發音。語詞朗讀是老師真人錄音；例句暫用合成語音。</p>
     <div class="row" style="margin-bottom:12px"><button class="btn ghost small" id="unflipAll">全部翻回正面</button></div>
     <div class="vocab-grid" id="vocabGrid"></div>
   </section>
   <section class="blk">
     <h2 class="sec">語詞配對挑戰</h2>
-    <p class="lead">先點左邊的語詞，再點右邊對應的意思。10 組全部配對成功就過關！</p>
+    <p class="lead">先點左邊的語詞，再點右邊對應的意思。8 組全部配對成功就過關！</p>
     <div class="row" style="margin-bottom:10px">
-      <b id="matchScore">配對進度：0 / 10</b><span class="spacer"></span>
+      <b id="matchScore">配對進度：0 / 8</b><span class="spacer"></span>
       <button class="btn ghost small" id="matchReset">重新洗牌</button>
     </div>
     <div class="progress" style="margin-bottom:14px"><i id="matchBar" style="width:0%"></i></div>
@@ -578,9 +576,7 @@ var VOCAB=[
  {word:"祈禱",tailo:"kî-tó",meaning:"向神明或天主祝告求福",example:"神父逐工為金門的平安祈禱。"},
  {word:"希望",tailo:"hi-bāng",meaning:"對未來的期盼與美好願望",example:"伊的愛心予逐家看見希望。"},
  {word:"身影",tailo:"sin-iánn",meaning:"人的形影、樣貌與背影",example:"公園內底猶原留存伊的身影。"},
- {word:"反亂",tailo:"huán-luān",meaning:"叛亂、動亂不安的局面",example:"佇這个反亂不安的年代，伊帶來安定的力量。"},
  {word:"戰亂",tailo:"tsiàn-luān",meaning:"戰爭造成的動亂",example:"佇戰亂艱苦的日子，伊醫治阮的病疼。"},
- {word:"艱苦",tailo:"kan-khóo",meaning:"艱難、辛苦",example:"艱苦的日子，逐家互相照顧。"},
  {word:"病疼",tailo:"pīnn-thiànn",meaning:"疾病與疼痛",example:"伊醫治阮的病疼。"}
 ];
 var PATTERNS=[
@@ -623,7 +619,7 @@ var FILL_BANK=["結緣","奉獻","祈禱","身影","青春","希望"];
 var EVAL_ITEMS=[
  "我會曉用金門腔流利朗讀《金門的聖誕老阿伯—羅寶田神父》課文。",
  "我會曉講出金門腔佮通行腔無仝的 2 个詞（如：異鄉 ī-hiong、病疼 pīnn-thiànn）。",
- "我會曉講出本課 10 个核心語詞（結緣、奉獻、青春、祈禱、希望、身影、反亂、戰亂、艱苦、病疼）的意思。",
+ "我會曉講出本課 8 个核心語詞（結緣、奉獻、青春、祈禱、希望、身影、戰亂、病疼）的意思。",
  "我會曉分清無送氣聲母 ts 佮送氣聲母 tsh 的發音差別。",
  "我會曉用母語佮同學分享羅寶田神父的故事，表達感恩的心。"
 ];
@@ -637,11 +633,11 @@ var TIMELINE=[
  ["現代","紀念花園・身影永存","阮的心內，永遠留存伊的身影。用大愛溫暖生命，用母語傳遞感恩。"]
 ];
 
-/* ---------- 語音：只用老師真人錄音，無合成語音 ----------
+/* ---------- 語音：老師真人錄音優先，合成語音備援 ----------
    共 34 段錄音沿用原版（sapspopo-cloud.github.io/lo）的老師親錄金門話，
    已以 base64 內嵌在下方 AUDIO_DATA，匯出成單一 HTML 也能播放。
-   無錄音的項目（反亂、艱苦單詞、語詞例句）不朗讀，
-   只顯示文字佮臺羅，並標示「錄音待補」；學生家己造的句子由學生線上錄音。 */
+   只有原版無錄音的項目（語詞例句）
+   才用合成語音備援。 */
 var WORD_AUDIO={
   "結緣":"vocab_01","奉獻":"vocab_02","青春":"vocab_03","祈禱":"vocab_04",
   "希望":"vocab_05","身影":"vocab_06","戰亂":"phonics_ts_02","病疼":"accent_02",
@@ -692,15 +688,24 @@ var currentAudio=null,speakSeq=0;
 function stopVoice(){
   speakSeq++;
   if(currentAudio){currentAudio.onended=null;currentAudio.onerror=null;currentAudio.pause();currentAudio=null}
+  if("speechSynthesis" in window)speechSynthesis.cancel();
 }
-/* 只播放老師真人錄音；無錄音的項目直接結束，絕不用合成語音代替。 */
+function ttsSpeak(text,onend){
+  if(!("speechSynthesis" in window)){toast("這台裝置無支援語音朗讀");if(onend)onend();return}
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang="zh-TW";u.rate=0.82;
+  var vs=speechSynthesis.getVoices();
+  var v=vs.filter(function(x){return /zh[-_]TW/i.test(x.lang)})[0]||vs.filter(function(x){return /^zh/i.test(x.lang)})[0];
+  if(v)u.voice=v;
+  if(onend){u.onend=onend;u.onerror=onend}
+  speechSynthesis.speak(u);
+}
 function speak(text,onend,key){
   stopVoice();
   var seq=speakSeq;
   var k=key||WORD_AUDIO[text];
   var src=k?AUDIO_DATA[k]:null;
-  if(!src){if(onend)onend();return}
-  {
+  if(src){
     var a=new Audio(src);
     currentAudio=a;
     var done=false;
@@ -709,10 +714,12 @@ function speak(text,onend,key){
       if(onend&&seq===speakSeq)onend()};
     a.onended=finish;
     a.onerror=function(){if(seq!==speakSeq)return;
-      if(currentAudio===a)currentAudio=null;finish()};
+      if(currentAudio===a)currentAudio=null;ttsSpeak(text,onend)};
     var p=a.play();
     if(p&&p.catch)p.catch(function(){if(seq===speakSeq)finish()});
+    return;
   }
+  ttsSpeak(text,onend);
 }
 $("stopVoice").addEventListener("click",function(){stopVoice();toast("語音已停止")});
 var tailoBtn=$("tailoToggle");
@@ -791,20 +798,16 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-accent]"),function
 
 /* ---------- 語詞翻卡 ---------- */
 $("vocabGrid").innerHTML=VOCAB.map(function(v,i){
-  var has=!!WORD_AUDIO[v.word];
   return '<button class="flip" data-flip="'+i+'" aria-label="語詞 '+v.word+'，點一下翻面"><span class="flip-in" style="display:block">'+
-    '<span class="face front"><span class="w">'+v.word+'</span><span class="t tailo-hide">'+v.tailo+'</span><span class="hint">'+(has?"點一下翻面・閣點聽發音":"點一下翻面・錄音待補")+'</span></span>'+
-    '<span class="face back"><span class="m">'+v.meaning+'</span><span class="ex">'+v.example+'</span>'+
-    (has?'<span class="audio-note">🔊 閣點一下，聽老師唸語詞</span>':'<span class="audio-note wait">錄音待補</span>')+'</span>'+
+    '<span class="face front"><span class="w">'+v.word+'</span><span class="t tailo-hide">'+v.tailo+'</span><span class="hint">點一下翻面・閣點聽發音</span></span>'+
+    '<span class="face back"><span class="m">'+v.meaning+'</span><span class="ex">'+v.example+'</span></span>'+
     '</span></button>';
 }).join("");
 Array.prototype.forEach.call(document.querySelectorAll("[data-flip]"),function(card){
   card.addEventListener("click",function(){
     var v=VOCAB[+card.dataset.flip];
-    var has=!!WORD_AUDIO[v.word];
-    if(card.classList.contains("flipped")){
-      if(has)speak(v.word);else card.classList.remove("flipped");
-    }else{card.classList.add("flipped");if(has)speak(v.word)}
+    if(card.classList.contains("flipped")){speak(v.word,function(){speak(v.example)})}
+    else{card.classList.add("flipped");speak(v.word)}
   });
 });
 $("unflipAll").addEventListener("click",function(){
@@ -815,10 +818,10 @@ $("unflipAll").addEventListener("click",function(){
 var matchSel=null,matchDone=0;
 function buildMatch(){
   matchSel=null;matchDone=0;
-  $("matchScore").textContent="配對進度：0 / 10";$("matchBar").style.width="0%";
+  $("matchScore").textContent="配對進度：0 / "+VOCAB.length;$("matchBar").style.width="0%";
   $("matchFeedback").textContent="";$("matchFeedback").className="feedback";
   $("matchLeft").innerHTML=shuffle(VOCAB.map(function(v,i){return i})).map(function(i){
-    return '<button class="match-btn" data-mw="'+i+'">'+VOCAB[i].word+'<br><small class="tailo-hide" style="color:var(--muted)">'+VOCAB[i].tailo+'</small>'+(WORD_AUDIO[VOCAB[i].word]?'':'<br><small style="color:var(--muted)">錄音待補</small>')+'</button>';
+    return '<button class="match-btn" data-mw="'+i+'">'+VOCAB[i].word+'<br><small class="tailo-hide" style="color:var(--muted)">'+VOCAB[i].tailo+'</small></button>';
   }).join("");
   $("matchRight").innerHTML=shuffle(VOCAB.map(function(v,i){return i})).map(function(i){
     return '<button class="match-btn" data-mm="'+i+'">'+VOCAB[i].meaning+'</button>';
@@ -839,10 +842,10 @@ function buildMatch(){
         document.querySelector('[data-mw="'+matchSel+'"]').classList.add("done");
         document.querySelector('[data-mw="'+matchSel+'"]').classList.remove("sel");
         matchDone++;matchSel=null;
-        $("matchScore").textContent="配對進度："+matchDone+" / 10";
-        $("matchBar").style.width=(matchDone*10)+"%";
+        $("matchScore").textContent="配對進度："+matchDone+" / "+VOCAB.length;
+        $("matchBar").style.width=(matchDone/VOCAB.length*100)+"%";
         var fb=$("matchFeedback");
-        if(matchDone===10){fb.textContent="🎉 10 組全部配對成功，真讚！";fb.className="feedback ok";toast("語詞配對全部完成！")}
+        if(matchDone===VOCAB.length){fb.textContent="🎉 "+VOCAB.length+" 組全部配對成功，真讚！";fb.className="feedback ok";toast("語詞配對全部完成！")}
         else{fb.textContent="答對矣，繼續加油！";fb.className="feedback ok"}
       }else{
         b.classList.add("shake");setTimeout(function(){b.classList.remove("shake")},350);
@@ -1191,7 +1194,7 @@ $("makeCert").addEventListener("click",function(){
   certKind="lesson";
   var name=$("studentName").value.trim()||"小小學習家";
   var great=Object.values(evalSel).filter(function(v){return v==="真讚"}).length;
-  openCert(name,"認真學習第九冊課文<br><b>《金門的聖誕老阿伯—羅寶田神父》</b><br>會曉用溫暖的金門母語朗讀課文、認識 10 个語詞並表達感恩之心，表現十分優異！<br>自我檢核：5 項完成，其中「真讚」"+great+" 項。");
+  openCert(name,"認真學習第九冊課文<br><b>《金門的聖誕老阿伯—羅寶田神父》</b><br>會曉用溫暖的金門母語朗讀課文、認識 8 个語詞並表達感恩之心，表現十分優異！<br>自我檢核：5 項完成，其中「真讚」"+great+" 項。");
 });
 $("closeCert").addEventListener("click",function(){$("certModal").classList.remove("on")});
 $("certModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on")});
