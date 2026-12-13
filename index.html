@@ -710,17 +710,27 @@ function speak(text,onend,key){
   var k=key||WORD_AUDIO[text];
   var src=k?AUDIO_DATA[k]:null;
   if(src){
-    var a=new Audio(src);
-    currentAudio=a;
+    /* 有老師真人錄音的項目（包含反亂 vocab_07、艱苦 vocab_08）只播錄音，
+       播放出錯時重試一次，絕不改用合成語音唸同一個詞。 */
     var done=false;
     var finish=function(){if(done)return;done=true;
-      if(currentAudio===a)currentAudio=null;
       if(onend&&seq===speakSeq)onend()};
-    a.onended=finish;
-    a.onerror=function(){if(seq!==speakSeq)return;
-      if(currentAudio===a)currentAudio=null;ttsSpeak(text,onend)};
-    var p=a.play();
-    if(p&&p.catch)p.catch(function(){if(seq===speakSeq)finish()});
+    var attempt=function(n){
+      if(seq!==speakSeq||done)return;
+      var a=new Audio(src);
+      currentAudio=a;
+      a.onended=function(){if(currentAudio===a)currentAudio=null;finish()};
+      var fail=function(){
+        if(seq!==speakSeq||done)return;
+        if(currentAudio===a)currentAudio=null;
+        if(n<1){attempt(n+1)}
+        else{toast("錄音播放失敗，請再點一次");finish()}
+      };
+      a.onerror=fail;
+      var p=a.play();
+      if(p&&p.catch)p.catch(fail);
+    };
+    attempt(0);
     return;
   }
   ttsSpeak(text,onend);
