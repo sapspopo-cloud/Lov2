@@ -109,8 +109,8 @@ body.hide-tailo .tailo-hide{display:none}
 .both-ok{display:inline-block;background:var(--sage);color:#fff;border-radius:999px;padding:3px 12px;font-weight:900;font-size:.85rem}
 /* vocab flip */
 .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
-.flip{perspective:700px;background:none;border:none;padding:0;min-height:172px}
-.flip-in{position:relative;width:100%;height:172px;transition:transform .45s;transform-style:preserve-3d}
+.flip{perspective:700px;background:none;border:none;padding:0;min-height:224px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:224px;transition:transform .45s;transform-style:preserve-3d}
 .flip.flipped .flip-in{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;text-align:center}
@@ -121,6 +121,18 @@ body.hide-tailo .tailo-hide{display:none}
 .face.back{background:var(--card);border:1.5px solid var(--amber);transform:rotateY(180deg);box-shadow:var(--shadow)}
 .face.back .m{font-weight:900;font-size:.98rem}
 .face.back .ex{font-size:.86rem;color:var(--muted)}
+.flip .face.back{visibility:hidden;transition:visibility 0s linear .23s}
+.flip.flipped .face.back{visibility:visible}
+.flip.flipped .face.front{visibility:hidden;transition:visibility 0s linear .23s}
+.voice-btn,.example-btn{border-radius:999px;padding:7px 13px;font-weight:900;font-size:.83rem;min-height:38px;cursor:pointer;white-space:nowrap}
+.voice-btn{border:1.5px solid transparent}
+.face.front .voice-btn{background:#fff;color:var(--teal-d);margin-top:6px}
+.face.back .voice-btn{background:var(--teal);color:#fff}
+.example-btn{background:#F3EAD6;color:#6B5638;border:1px solid var(--line)}
+.voice-btn:active,.example-btn:active{transform:scale(.96)}
+.voice-btn:focus-visible,.example-btn:focus-visible,.flip:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.voice-update{display:inline-block;background:#E4F0E4;color:#31563C;border:1px solid #B9D2BC;border-radius:999px;
+  padding:4px 12px;font-size:.8rem;font-weight:700;margin:0 0 12px}
 /* matching */
 .match-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .match-col h3{margin:0 0 8px;font-size:.9rem;color:var(--muted);text-align:center}
@@ -351,13 +363,14 @@ body.hide-tailo .tailo-hide{display:none}
 <div class="view" id="view-vocab"><div class="wrap">
   <section class="blk">
     <h2 class="sec">語詞園地</h2>
-    <p class="lead">本課 10 个核心語詞。點卡片翻面看意思佮例句，閣點一下聽發音。語詞朗讀是老師真人錄音；例句暫用合成語音。</p>
+    <p class="lead">本課 10 个核心語詞。點卡片翻面看意思佮例句；點「🔊 聽老師唸」只播老師真人錄音。例句是合成語音，要點卡片背面的「例句（合成語音）」才會播。</p>
+    <p class="voice-update">語音更新：反亂、艱苦已換老師補錄（2026-12-13）</p>
     <div class="row" style="margin-bottom:12px"><button class="btn ghost small" id="unflipAll">全部翻回正面</button></div>
     <div class="vocab-grid" id="vocabGrid"></div>
   </section>
   <section class="blk">
     <h2 class="sec">語詞配對挑戰</h2>
-    <p class="lead">先點左邊的語詞，再點右邊對應的意思。10 組全部配對成功就過關！</p>
+    <p class="lead">先點左邊的語詞（會播老師真人錄音），再點右邊對應的意思。10 組全部配對成功就過關！</p>
     <div class="row" style="margin-bottom:10px">
       <b id="matchScore">配對進度：0 / 10</b><span class="spacer"></span>
       <button class="btn ghost small" id="matchReset">重新洗牌</button>
@@ -810,22 +823,49 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-accent]"),function
   b.addEventListener("click",function(){speak(b.dataset.accent)});
 });
 
-/* ---------- 語詞翻卡 ---------- */
+/* ---------- 語詞翻卡 ----------
+   點卡片只翻面，不播任何聲音，避免把例句合成誤認為單詞合成；
+   「🔊 聽老師唸」只播該詞真人錄音（反亂 vocab_07、艱苦 vocab_08）；
+   例句合成獨立成背面按鈕，點了才播。 */
 $("vocabGrid").innerHTML=VOCAB.map(function(v,i){
-  return '<button class="flip" data-flip="'+i+'" aria-label="語詞 '+v.word+'，點一下翻面"><span class="flip-in" style="display:block">'+
-    '<span class="face front"><span class="w">'+v.word+'</span><span class="t tailo-hide">'+v.tailo+'</span><span class="hint">點一下翻面・閣點聽發音</span></span>'+
-    '<span class="face back"><span class="m">'+v.meaning+'</span><span class="ex">'+v.example+'</span></span>'+
-    '</span></button>';
+  return '<div class="flip" data-flip="'+i+'" role="button" tabindex="0" aria-pressed="false" aria-label="語詞 '+v.word+'，點一下翻面"><span class="flip-in" style="display:block">'+
+    '<span class="face front"><span class="w">'+v.word+'</span><span class="t tailo-hide">'+v.tailo+'</span>'+
+    '<button type="button" class="voice-btn" data-voice="'+i+'" aria-label="聽老師唸 '+v.word+'（真人錄音）">🔊 聽老師唸</button>'+
+    '<span class="hint">點卡片翻面看意思</span></span>'+
+    '<span class="face back"><span class="m">'+v.meaning+'</span><span class="ex">'+v.example+'</span>'+
+    '<button type="button" class="voice-btn" data-voice="'+i+'" aria-label="聽老師唸 '+v.word+'（真人錄音）">🔊 聽老師唸</button>'+
+    '<button type="button" class="example-btn" data-example="'+i+'" aria-label="例句（合成語音）：'+v.example+'">🔊 例句（合成語音）</button></span>'+
+    '</span></div>';
 }).join("");
 Array.prototype.forEach.call(document.querySelectorAll("[data-flip]"),function(card){
-  card.addEventListener("click",function(){
-    var v=VOCAB[+card.dataset.flip];
-    if(card.classList.contains("flipped")){speak(v.word,function(){speak(v.example)})}
-    else{card.classList.add("flipped");speak(v.word)}
+  var toggle=function(){
+    card.classList.toggle("flipped");
+    card.setAttribute("aria-pressed",card.classList.contains("flipped")?"true":"false");
+  };
+  card.addEventListener("click",toggle);
+  card.addEventListener("keydown",function(e){
+    if(e.target!==card)return;
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-voice]"),function(b){
+  b.addEventListener("click",function(e){
+    e.stopPropagation();
+    var v=VOCAB[+b.dataset.voice];
+    speak(v.word,null,WORD_AUDIO[v.word]);
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-example]"),function(b){
+  b.addEventListener("click",function(e){
+    e.stopPropagation();
+    stopVoice();
+    ttsSpeak(VOCAB[+b.dataset.example].example);
   });
 });
 $("unflipAll").addEventListener("click",function(){
-  document.querySelectorAll(".flip.flipped").forEach(function(c){c.classList.remove("flipped")});
+  document.querySelectorAll(".flip.flipped").forEach(function(c){
+    c.classList.remove("flipped");c.setAttribute("aria-pressed","false");
+  });
 });
 
 /* ---------- 語詞配對 ---------- */
@@ -835,7 +875,7 @@ function buildMatch(){
   $("matchScore").textContent="配對進度：0 / "+VOCAB.length;$("matchBar").style.width="0%";
   $("matchFeedback").textContent="";$("matchFeedback").className="feedback";
   $("matchLeft").innerHTML=shuffle(VOCAB.map(function(v,i){return i})).map(function(i){
-    return '<button class="match-btn" data-mw="'+i+'">'+VOCAB[i].word+'<br><small class="tailo-hide" style="color:var(--muted)">'+VOCAB[i].tailo+'</small></button>';
+    return '<button class="match-btn" data-mw="'+i+'" aria-label="'+VOCAB[i].word+'，點選並聽老師唸（真人錄音）"><span aria-hidden="true">🔊 </span>'+VOCAB[i].word+'<br><small class="tailo-hide" style="color:var(--muted)">'+VOCAB[i].tailo+'</small></button>';
   }).join("");
   $("matchRight").innerHTML=shuffle(VOCAB.map(function(v,i){return i})).map(function(i){
     return '<button class="match-btn" data-mm="'+i+'">'+VOCAB[i].meaning+'</button>';
@@ -844,7 +884,7 @@ function buildMatch(){
     b.addEventListener("click",function(){
       if(b.classList.contains("done"))return;
       document.querySelectorAll("[data-mw].sel").forEach(function(x){x.classList.remove("sel")});
-      b.classList.add("sel");matchSel=+b.dataset.mw;speak(VOCAB[matchSel].word);
+      b.classList.add("sel");matchSel=+b.dataset.mw;speak(VOCAB[matchSel].word,null,WORD_AUDIO[VOCAB[matchSel].word]);
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-mm]"),function(b){
